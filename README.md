@@ -19,8 +19,11 @@ N=10 has 5 of 1024 (HHPHPPHPPH, HPHPPHPPHH, HPPHPPHPHH, HPPHPPHPPH,
 PHPPHHPPHP) -- unique ground states are rare (~0.5%). Gate covers N=8
 full scan + all five N=10 sequences. Gallery: design_example.svg.
 
-Next: designability at N=12+ (needs chunking); 3D cubic lattice;
-dashboard fold gallery.
+H4 -- N=11: 60 uniquely-folding sequences of 2048 (~2.9%, vs ~0.5%
+at N=10 -- striking odd/even effect, recorded as a phenomenon to explain).
+Full lists in results/design11*.json; gallery: design11_example.svg.
+
+Next: N=12 (chunked, 4096 seqs); 3D cubic lattice; dashboard fold gallery.
 
 Run: python3 tests/test_folding.py (gate);
 python3 src/fold.py 10 results/summary.json (counts + all-H);
