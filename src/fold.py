@@ -89,3 +89,46 @@ if __name__ == "__main__":
     if len(sys.argv) > 2:
         with open(sys.argv[2], "w") as f:
             json.dump(out, f, indent=1)
+
+def saws_sym(n_steps):
+    """SAWs with first step East and second step East-or-North.
+    At least one representative per rotation/reflection orbit, so ground
+    state energies are exact with ~8x fewer walks."""
+    if n_steps == 0:
+        yield [(0, 0)]
+        return
+    if n_steps == 1:
+        yield [(0, 0), (1, 0)]
+        return
+    path = [(0, 0), (1, 0)]
+    occ = {(0, 0), (1, 0)}
+    def rec():
+        if len(path) == n_steps + 1:
+            yield list(path)
+            return
+        x, y = path[-1]
+        for dx, dy in MOVES:
+            p = (x + dx, y + dy)
+            if p not in occ:
+                occ.add(p)
+                path.append(p)
+                yield from rec()
+                path.pop()
+                occ.discard(p)
+    for s2 in ((2, 0), (1, 1)):
+        occ.add(s2)
+        path.append(s2)
+        yield from rec()
+        path.pop()
+        occ.discard(s2)
+
+def ground_state_sym(seq):
+    """(min energy, # optimal sym-walks, example) via symmetry reduction."""
+    best, count, ex = 0, 0, None
+    for w in saws_sym(len(seq) - 1):
+        e = energy(seq, w)
+        if e < best:
+            best, count, ex = e, 1, w
+        elif e == best:
+            count += 1
+    return best, count, ex

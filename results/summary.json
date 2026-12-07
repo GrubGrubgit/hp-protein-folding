@@ -37,5 +37,15 @@
    "walks": 40
   }
  },
- "updated_utc": "2026-12-07T21:56:35Z"
+ "updated_utc": "2026-12-07T22:27:27Z",
+ "allH_sym": {
+  "14": {
+   "E": -7,
+   "sym_walks_opt": 491
+  },
+  "16": {
+   "E": -9,
+   "sym_walks_opt": 98
+  }
+ }
 }
