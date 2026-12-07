@@ -1,0 +1,13 @@
+{
+ "n": 8,
+ "total": 256,
+ "unique": 6,
+ "sequences": [
+  "HHPHPHPH",
+  "HPHPHPHH",
+  "HPHPHPPH",
+  "HPPHHPPH",
+  "HPPHPHPH",
+  "HPPHPPHH"
+ ]
+}

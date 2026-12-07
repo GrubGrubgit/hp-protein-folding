@@ -14,8 +14,13 @@ exact for minima) reaches N=14 (E=-7, beats the 2x7 rectangle!) and N=16
 (E=-9, the 4x4 compact optimum). Gate tests/test_folding.py EXIT 0
 (includes sym-vs-full agreement N=4..9).
 
-Next: designability scans (which sequences fold uniquely?); 3D cubic
-lattice; dashboard fold gallery.
+H3 -- designability: N=8 has 6 uniquely-folding sequences of 256;
+N=10 has 5 of 1024 (HHPHPPHPPH, HPHPPHPPHH, HPPHPPHPHH, HPPHPPHPPH,
+PHPPHHPPHP) -- unique ground states are rare (~0.5%). Gate covers N=8
+full scan + all five N=10 sequences. Gallery: design_example.svg.
+
+Next: designability at N=12+ (needs chunking); 3D cubic lattice;
+dashboard fold gallery.
 
 Run: python3 tests/test_folding.py (gate);
 python3 src/fold.py 10 results/summary.json (counts + all-H);
