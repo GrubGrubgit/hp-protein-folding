@@ -9,7 +9,7 @@ def draw_svg(seq, walk, scale=36, r=12):
     h = (max(ys) - oy + 2) * scale
     pl = " ".join("%d,%d" % p for p in pts)
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">' % (w, h, w, h)]
-    parts.append('<rect width="100%%" height="100%%" fill="white"/>')
+    parts.append('<rect width="100%" height="100%" fill="white"/>')
     parts.append('<polyline points="%s" fill="none" stroke="#888" stroke-width="3"/>' % pl)
     for (cx, cy), a in zip(pts, seq):
         fill = "#111111" if a == "H" else "#ffffff"
